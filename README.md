@@ -264,7 +264,7 @@ See [LICENSE](LICENSE) for full text. The Kimi Code container image (`open-desig
 
 ## 👤 Contact
 
-Mihai Gabriel Laudoiu — mihai@laudoiu.com
+Mihai Gabriel Laudoiu — github.com/MihaiGabrielLaudoiu
 
 ---
 

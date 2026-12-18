@@ -264,7 +264,7 @@ Ver [LICENSE](LICENSE) para texto completo. La imagen de contenedor Kimi Code (`
 
 ## 👤 Contacto
 
-Mihai Gabriel Laudoiu — mihai@laudoiu.com
+Mihai Gabriel Laudoiu — github.com/MihaiGabrielLaudoiu
 
 ---
 
