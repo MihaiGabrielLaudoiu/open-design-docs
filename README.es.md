@@ -19,7 +19,7 @@
 - **IDE basado en web** — edición de código, terminal, explorador de archivos en el navegador
 - **Soporte multi-agente** — Kimi, OpenCode, Claude, Codex, binarios opencode-container montados
 - **Modelos NVIDIA Nemotron/Qwen** — via NVIDIA API key para inferencia free-tier
-- **Workspace persistente** — datos almacenados en `/home/mihai/docker/open-design/data`
+- **Workspace persistente** — datos almacenados en `/home/<user>/docker/open-design/data`
 - **Proxy reverso** — nginx termina TLS, inyecta token Bearer de auth
 
 > ⚠️ **Este repo es solo documentación.** El servicio real corre como contenedores Docker (`open-design-kimi:latest` + `nginx:alpine`) en el servidor home lab. El código fuente de Kimi Code es upstream (MoonshotAI).
@@ -50,7 +50,7 @@ flowchart LR
     end
 
     subgraph Data["💾 Almacenamiento Persistente"]
-        VOL["/home/mihai/docker/open-design/data\n→ /app/.od (workspace)"]
+        VOL["/home/<user>/docker/open-design/data\n→ /app/.od (workspace)"]
     end
 
     UI --> NGINX
@@ -67,7 +67,7 @@ flowchart LR
 2. nginx inyecta header `Authorization: Bearer ${OD_API_TOKEN}` → proxia a `open-design:7456`
 3. Kimi Code sirve UI web (React/Vue SPA) + WebSocket para terminal
 4. Usuario codea en navegador → Kimi spawnea agentes (kimi, opencode, claude, codex) via binarios montados
-5. Workspace persiste en `/app/.od` (montado desde host `/home/mihai/docker/open-design/data`)
+5. Workspace persiste en `/app/.od` (montado desde host `/home/<user>/docker/open-design/data`)
 
 ---
 
@@ -157,17 +157,17 @@ OD_API_TOKEN=your-secure-random-token-here
 NVIDIA_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxxxxx
 
 # Rutas en host (ajustar a tu servidor)
-KIMI_CLI_PATH=/home/mihai/.kimi-code/bin/kimi
-KIMI_CONFIG_DIR=/home/mihai/.kimi-code
-OPENCODE_CLI_PATH=/home/mihai/.opencode/bin/opencode
-OPENCODE_CONFIG_DIR=/home/mihai/.opencode
-OPENCODE_CONTAINER_DIR=/home/mihai/.opencode-container/.local
-OPENCODE_CONFIG_DIR_2=/home/mihai/.config/opencode
+KIMI_CLI_PATH=/home/<user>/.kimi-code/bin/kimi
+KIMI_CONFIG_DIR=/home/<user>/.kimi-code
+OPENCODE_CLI_PATH=/home/<user>/.opencode/bin/opencode
+OPENCODE_CONFIG_DIR=/home/<user>/.opencode
+OPENCODE_CONTAINER_DIR=/home/<user>/.opencode-container/.local
+OPENCODE_CONFIG_DIR_2=/home/<user>/.config/opencode
 CLAUDE_CLI_PATH=/usr/local/bin/claude
-CLAUDE_CONFIG_DIR=/home/mihai/.claude
-CLAUDE_JSON_PATH=/home/mihai/.claude.json
-NPM_GLOBAL_DIR=/home/mihai/.npm-global
-CODEX_CONFIG_DIR=/home/mihai/.codex
+CLAUDE_CONFIG_DIR=/home/<user>/.claude
+CLAUDE_JSON_PATH=/home/<user>/.claude.json
+NPM_GLOBAL_DIR=/home/<user>/.npm-global
+CODEX_CONFIG_DIR=/home/<user>/.codex
 ```
 
 ### nginx/default.conf
