@@ -271,7 +271,7 @@ Mihai Gabriel Laudoiu — mihai@laudoiu.com
 ## 📅 Origin
 
 - **Started:** November 2026
-- **Server:** 192.168.0.250 (home lab)
+- **Server:** 192.0.2.10 (home lab)
 - **Status:** Running in production (port 7456, nginx + open-design-kimi)
 
 ---

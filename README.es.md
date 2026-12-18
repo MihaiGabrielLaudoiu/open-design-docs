@@ -271,7 +271,7 @@ Mihai Gabriel Laudoiu — mihai@laudoiu.com
 ## 📅 Origen
 
 - **Inicio:** Noviembre 2026
-- **Servidor:** 192.168.0.250 (home lab)
+- **Servidor:** 192.0.2.10 (home lab)
 - **Estado:** Corriendo en producción (puerto 7456, nginx + open-design-kimi)
 
 ---
